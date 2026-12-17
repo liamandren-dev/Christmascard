@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Julkort</title>
+    <style>
+      canvas {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+    <script type="application/javascript">
+      function draw() {
+        const canvas = document.getElementById("canvas");
+        if (canvas.getContext) {
+          const ctx = canvas.getContext("2d");
+
+          // Mörkblå bakgrund
+          ctx.fillStyle = "#071b33";
+          ctx.fillRect(0, 0, 500, 500);
+
+          // Tomteluva - röd del
+          ctx.fillStyle = "red";
+          ctx.beginPath();
+          ctx.moveTo(190, 300);
+          ctx.lineTo(220, 180);
+          ctx.lineTo(300, 290);
+          ctx.fill();
+
+          // Vit kant på luvan
+          ctx.fillStyle = "white";
+          ctx.fillRect(185, 285, 125, 20);
+
+          // Vit boll på luvan
+          ctx.beginPath();
+          ctx.arc(220, 180, 15, 0, Math.PI * 2);
+          ctx.fill();
+
+          // GOD JUL
+          ctx.fillStyle = "white";
+          ctx.font = "48px serif";
+          ctx.fillText("God Jul", 150, 400);
+        }
+      }
+      draw();
+    </script>
+  </body>
+</html> ha en good jul
+jag började med att göra en mörkblå bakgrund så man kan i alla fall se tomte luvan jag gorde
+
+Sedan gjorde jag en tomteluva ovanför texten. Jag använde moveTo och lineTo för att skapa den röda delen av luvan. Efter det använde jag fillRect för att göra den vita kanten och arc för att göra den vita bollen på toppen.
+
+Till sist använde jag fillText för att skriva God Jul på kortet. Jag ändrade också färgen på texten till vit så att den skulle synas tydligt mot den mörkblå bakgrunden.
+
+Jag tyckte att det blev bra i alla fall (=
